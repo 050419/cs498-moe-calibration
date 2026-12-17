@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.env
+cache/
+logs/
+runs/
+runs_*/
+*.pt
+*.safetensors
+*.zip
+wheelhouse/
+.ruff_cache/
+.venv-gpu/
