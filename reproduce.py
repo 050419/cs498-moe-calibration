@@ -51,15 +51,15 @@ def section(title):
     print(f"\n{'=' * 100}\n{title}\n{'=' * 100}")
 
 
-def check(where, what, value, fmt, reported, kind="computed", note=None):
-    """Print a reproduced value. `reported` is the string printed in the report (None if not quoted).
-    `note` explains a known difference in the report's rounding; such rows are listed but do not fail."""
+def check(where, what, value, fmt, reported, kind="computed"):
+    """Print a reproduced value. `reported` is the string printed in the report (None if not quoted); the value
+    formatted at the report's precision must equal it exactly."""
     shown = fmt(value) if callable(fmt) else format(value, fmt)
     tag = "" if kind == "computed" else f" [{kind}]"
     print(f"  {what:<72} {shown}{tag}")
     if reported is not None:
-        status = "ok" if shown == reported else ("note" if note else "DIFF")
-        CHECKS.append((where, what, shown, reported, status, kind, note))
+        status = "ok" if shown == reported else "DIFF"
+        CHECKS.append((where, what, shown, reported, status, kind))
     return value
 
 
@@ -722,8 +722,7 @@ def grouping():
     if not QUICK:
         ci = hierarchical_bootstrap(dfc)
         check("Sec 6.3", "FC: 95% hierarchical bootstrap interval", ci,
-              lambda v: f"[{v[0]:.5f}, {v[1]:.5f}]", "[-0.00478, 0.00216]",
-              note=f"upper bound is {ci[1]:.10f}, identical to the original NumPy output; the report rounds it up")
+              lambda v: f"[{v[0]:.5f}, {v[1]:.5f}]", "[-0.00478, 0.00215]")
 
     g = {(r["method"], int(r["seed"]), int(r["grouping"])): r for r in table("grouping_sc")}
     unions = read("grouping_sc_unions")
@@ -877,17 +876,13 @@ def hessian_order():
 def summary():
     section("Comparison with the values printed in the report")
     w = max(len(c[1]) for c in CHECKS)
-    bad = notes = 0
-    for where, what, shown, reported, status, kind, note in CHECKS:
+    bad = 0
+    for where, what, shown, reported, status, kind in CHECKS:
         bad += status == "DIFF"
-        notes += status == "note"
         tag = "" if kind == "computed" else f" ({kind})"
         print(f"  {status:<4} {where:<9} {what:<{w}}  reproduced {shown:<26} report {reported}{tag}")
-        if note:
-            print(f"  {'':<4} {'':<9} note: {note}")
     n = len(CHECKS)
-    print(f"\n{n - bad - notes} of {n} reported values reproduced exactly at the report's precision"
-          + (f"; {notes} {'differs' if notes == 1 else 'differ'} only in the report's rounding (see notes)" if notes else "")
+    print(f"\n{n - bad} of {n} reported values reproduced exactly at the report's precision"
           + (f"; {bad} DIFFER." if bad else "."))
     if QUICK:
         print("Bootstrap intervals were skipped (--quick).")

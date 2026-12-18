@@ -48,3 +48,14 @@ def test_reproduce_runs_stdlib_only():
                        capture_output=True, text=True, cwd="/")
     assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-3000:]
     assert "reported values reproduced exactly" in r.stdout and "DIFF" not in r.stdout
+
+
+def test_reproduce_full_matches_all_reported_values():
+    """The full offline reproduction, bootstrap intervals included, matches every value printed in the report."""
+    r = subprocess.run([sys.executable, "-I", "-S", os.path.join(ROOT, "reproduce.py")],
+                       capture_output=True, text=True, cwd="/")
+    assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-3000:]
+    assert "DIFF" not in r.stdout
+    line = [x for x in r.stdout.splitlines() if "reported values reproduced exactly" in x][-1]
+    n, _, total = line.split()[:3]
+    assert n == total and int(total) >= 234, line

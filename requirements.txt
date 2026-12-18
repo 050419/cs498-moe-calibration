@@ -1,4 +1,4 @@
-# Python 3.12. Optional experiment environment. No packages needed for reproduce.py.
+# Reference platform: CPython 3.13, Linux x86_64. Not needed for reproduce.py (standard library only).
 torch==2.11.0
 transformers==4.51.3
 accelerate==1.6.0

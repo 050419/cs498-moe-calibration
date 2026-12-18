@@ -15,3 +15,5 @@ wheelhouse/
 .ruff_cache/
 .venv-gpu/
 smoke/
+smoke_*/
+DEPENDENCIES.md
