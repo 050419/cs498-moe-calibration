@@ -1,0 +1,179 @@
+{
+ "installation_tolerance": "installed_vs_e3_rel <= weight_rounding_only_rel + 1.5 * bf16_compute_noise_rel, checked on the prespecified experts (layer, expert) in {1, 8, 16, 23} x {0, 30} over 4 test sequences",
+ "bf16": {
+  "mean_nll": 2.2232268820180283,
+  "ppl": 9.237089824789335,
+  "total_tokens": 65408
+ },
+ "wikitext_train": {
+  "total_tokens": 2518423,
+  "n_complete_windows": 4918,
+  "pool_size": 2000,
+  "sampling": "sorted(random.Random(20261117).sample(range(4918), 2000)); pool row r = window idx[r]",
+  "preprocessing": "\"\\n\\n\".join(train[\"text\"]); one tokenizer call on the whole text; no special tokens added (identical to the frozen WikiText-2 test-window protocol, applied to the train split)",
+  "packing": "non-overlapping 512-token windows i*512..(i+1)*512; tail discarded",
+  "pool_token_sha256": "70819f9c598aeec4e4def18afdce8c101bc74c68cbbc9dce67b48d8172455c18",
+  "leakage": {
+   "split_boundary": "calibration, routing profiling, SC sketches and selection read ONLY these train-split windows; test windows are used for NLL / B2 evaluation only",
+   "vs_frozen_test_windows": {
+    "n": 32,
+    "exact_window_matches": 0,
+    "test_ngrams": 61568,
+    "test_ngrams_in_pool": 0,
+    "fraction": 0.0
+   },
+   "vs_validation_windows": {
+    "n": 32,
+    "exact_window_matches": 0,
+    "test_ngrams": 246272,
+    "test_ngrams_in_pool": 193,
+    "fraction": 0.0007836863305613306
+   },
+   "test_windows_sha256": "e646cf7ce463f3de40a75d149ea489099fac23568ce50128cba317233b9ccb8f"
+  },
+  "dataset": {
+   "hf_id": "wikitext",
+   "config": "wikitext-2-raw-v1",
+   "split": "train",
+   "n_rows": 36718,
+   "datasets_version": "3.6.0",
+   "fingerprint": "7c4dea6941cc4a0a",
+   "cache_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+   "text_sha256": "aee724fa58bfbdeb3fc6803297fb6bab27b203d7c40b39ddef9b9770e5d52fe5",
+   "test_split_rows": 4358
+  }
+ },
+ "installation": {
+  "C4_FR_G20261111": {
+   "install_ok": true,
+   "failed_expert_checks": [],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  },
+  "C4_FR_G20261112": {
+   "install_ok": true,
+   "failed_expert_checks": [],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  },
+  "C4_FR_G20261113": {
+   "install_ok": true,
+   "failed_expert_checks": [],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  },
+  "C4_FR_ORIG": {
+   "install_ok": true,
+   "failed_expert_checks": [],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  },
+  "C4_SC_G20261111": {
+   "install_ok": true,
+   "failed_expert_checks": [],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  },
+  "C4_SC_G20261112": {
+   "install_ok": true,
+   "failed_expert_checks": [],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  },
+  "C4_SC_G20261113": {
+   "install_ok": true,
+   "failed_expert_checks": [],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  },
+  "WT_FR_G20261111": {
+   "install_ok": true,
+   "failed_expert_checks": [],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  },
+  "WT_FR_G20261112": {
+   "install_ok": true,
+   "failed_expert_checks": [],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  },
+  "WT_FR_G20261113": {
+   "install_ok": true,
+   "failed_expert_checks": [],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  },
+  "WT_FR_ORIG": {
+   "install_ok": true,
+   "failed_expert_checks": [],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  },
+  "WT_SC_G20261111": {
+   "install_ok": false,
+   "failed_expert_checks": [
+    {
+     "layer": 1,
+     "expert": 0,
+     "n_tokens": 106,
+     "installed_vs_e3_rel": 0.005566047504544258,
+     "weight_rounding_only_rel": 0.0011522022541612387,
+     "bf16_compute_noise_rel": 0.0026325546205043793,
+     "installed_equals_bf16_of_e3_wq": true,
+     "quant_effect_rel": 0.03211458399891853
+    }
+   ],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  },
+  "WT_SC_G20261112": {
+   "install_ok": true,
+   "failed_expert_checks": [],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  },
+  "WT_SC_G20261113": {
+   "install_ok": true,
+   "failed_expert_checks": [],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  },
+  "WT_SC_ORIG": {
+   "install_ok": true,
+   "failed_expert_checks": [],
+   "n_expert_checks": 8,
+   "rtn_fallbacks": 0,
+   "untouched_params_changed": 0,
+   "restored_pristine": true
+  }
+ }
+}

@@ -32,7 +32,7 @@ def main():
     ap.add_argument("--seqlen", type=int, default=512)
     ap.add_argument("--data-seed", type=int, default=0)
     ap.add_argument("--batch", type=int, default=8)
-    ap.add_argument("--cache-dir", default=os.path.expanduser("~/moe_cache"))
+    ap.add_argument("--cache-dir", default="cache/c4")
     args = ap.parse_args()
     os.makedirs(args.cache_dir, exist_ok=True)
 

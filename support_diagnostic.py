@@ -102,7 +102,7 @@ def support_coverage(C: np.ndarray, pool_ids: list[int], layers: list[int], E: i
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cache-dir", default=os.path.expanduser("~/moe_cache"))
+    ap.add_argument("--cache-dir", default="cache/c4")
     ap.add_argument("--bits", type=int, default=4)
     ap.add_argument("--signal-model", default=None,
                     help="E2 artifact (default: <outdir>/e2_model_b{bits}.json)")

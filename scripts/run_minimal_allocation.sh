@@ -18,7 +18,7 @@ cd "$(dirname "$0")/.."
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-4} MKL_NUM_THREADS=${MKL_NUM_THREADS:-4}
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export MOE_LOAD_LAYERS=1,8,16,23                   # partial load: no PPL in this experiment
-CACHE=${CACHE:-$HOME/moe_cache}
+CACHE=${CACHE:-$PWD/cache/c4}
 OUT=${OUT:-runs_allocation_minimal}
 FROZEN=configs/frozen_b4.json
 MODELS=${MODELS:-runs/allocation_models_b4_d1.json}

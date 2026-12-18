@@ -1,0 +1,169 @@
+{
+ "settings": {
+  "B": 128,
+  "warm_size": 32,
+  "layers": [
+   1,
+   8,
+   16,
+   23
+  ],
+  "n_experts": 240,
+  "sketch_dim": 64,
+  "projection_seed": 20261116,
+  "greedy_sample_frac": 0.1,
+  "swap_max_passes": 5,
+  "swap_rel_tol": 1e-09,
+  "eps": 1e-12,
+  "rng_stream": "SeedSequence([seed, 1])",
+  "term_weight": "1/480 per (layer, expert, proj) = 1/240 per expert x 1/2 per proj; 1/4 per layer",
+  "storage": "sketch fp32 (svech, k(k+1)/2 = 2080), every exact objective accumulated in fp64",
+  "K": 4,
+  "gptq": {
+   "bits": 4,
+   "group_size": 128,
+   "percdamp": 1.0,
+   "act_order": true
+  },
+  "threshold": 0.005,
+  "grouping_seeds": [
+   20261111,
+   20261112,
+   20261113,
+   20261114,
+   20261115
+  ],
+  "grouping_batch": 8
+ },
+ "objective": "J(S) = 1/240 sum_{L,e} 1/2 sum_{p in gu,down} ||H_Lep(S) - H_Lep^pool||_F / (||H_Lep^pool||_F + 1e-12); H = token-normalized 64-d sketch second moment, z = R_p^T x, R_p N(0,1/64) from seed 20261116 (identical to the MVP); pool reference over rows 0-1999 only; empty-token rule H(S) := 0; W (the seed's ordered 32-sequence warm start) is contained in S and never removed",
+ "optimizer": "MVP optimizer: stochastic greedy from W (argmin over a seeded uniform 10 % sample of the remaining pool, 96 steps), then <= 5 best-improvement swap passes over the 96 non-warm slots (whole pool as candidates), accepted only if the exact fp64 objective decreases by > 1e-9 relative",
+ "decision_rule": {
+  "quantities": "r_s = (E_test(FR,s) - E_test(SC,s)) / E_test(FR,s), E = mean held-out relative reconstruction over the 240-expert test universe, ORIGINAL extraction; r_conf_s same on the confirmation split; r_L = 3-seed mean relative improvement in layer L; mean r = mean_s r_s",
+  "SUPPORTED": "r_s > 0 for all 3 seeds AND r_L > 0 for >= 3 of 4 layers AND mean r >= 0.5 % AND mean r_conf > 0",
+  "ROBUST-SUPPORTED": "SUPPORTED AND, under the paired grouping design (Stage B), the grouping-averaged reconstruction advantage is > 0 in every allocation seed AND its hierarchical-bootstrap 95 % interval (seeds, then groupings) excludes zero",
+  "NO-GAIN": "mean r < 0.5 % (no material improvement on the primary test split)",
+  "INCONCLUSIVE": "mean r >= 0.5 % but a SUPPORTED condition fails (seed, layer or confirmation direction), OR SUPPORTED but the grouping-averaged advantage is <= 0 in some allocation seed",
+  "precedence": "NO-GAIN is checked first; then ROBUST-SUPPORTED > SUPPORTED > INCONCLUSIVE",
+  "scope": "primary comparison SC vs FR; the same rule is applied, descriptively labelled, to SC vs TR and SC vs TC",
+  "ppl": "PPL is reported descriptively; no PPL claim if the grouping SD of paired PPL differences is >= |mean|"
+ },
+ "seeds": {
+  "0": {
+   "warm_objective": 0.34611673523026265,
+   "greedy_objective": 0.1560291509823944,
+   "final_objective": 0.1539067783564277,
+   "accepted_swaps": 57,
+   "passes": 5,
+   "deterministic_rerun_identical": true,
+   "objective_monotone": true,
+   "sketch_objective": {
+    "FR": {
+     "objective": 0.19848496897484763,
+     "gu": 0.14633560885992852,
+     "down": 0.25063432908976674
+    },
+    "TR": {
+     "objective": 0.20315673035715462,
+     "gu": 0.15937294522076376,
+     "down": 0.24694051549354545
+    },
+    "TC": {
+     "objective": 0.19194011245675854,
+     "gu": 0.1436884532133309,
+     "down": 0.24019177170018616
+    },
+    "SC": {
+     "objective": 0.15390677835642771,
+     "gu": 0.1048885580033566,
+     "down": 0.20292499870949882
+    },
+    "WARM": {
+     "objective": 0.34611673523026265,
+     "gu": 0.26600271914663987,
+     "down": 0.4262307513138854
+    }
+   },
+   "select_s": 14.597745895385742,
+   "load_s": 2.1034996509552,
+   "peak_gpu_gb": 15.982931968
+  },
+  "1": {
+   "warm_objective": 0.3469319314385867,
+   "greedy_objective": 0.15648251918232758,
+   "final_objective": 0.1543922695435049,
+   "accepted_swaps": 47,
+   "passes": 5,
+   "deterministic_rerun_identical": true,
+   "objective_monotone": true,
+   "sketch_objective": {
+    "FR": {
+     "objective": 0.20841943992850437,
+     "gu": 0.16069705950432392,
+     "down": 0.2561418203526848
+    },
+    "TR": {
+     "objective": 0.19970245374977577,
+     "gu": 0.15993975346676712,
+     "down": 0.23946515403278443
+    },
+    "TC": {
+     "objective": 0.19334658212321656,
+     "gu": 0.1459653437269456,
+     "down": 0.24072782051948743
+    },
+    "SC": {
+     "objective": 0.1543922695435049,
+     "gu": 0.10579514069399171,
+     "down": 0.2029893983930181
+    },
+    "WARM": {
+     "objective": 0.3469319314385867,
+     "gu": 0.2678710151856705,
+     "down": 0.42599284769150286
+    }
+   },
+   "select_s": 14.05922245979309,
+   "load_s": 1.4901902675628662,
+   "peak_gpu_gb": 15.982931968
+  },
+  "2": {
+   "warm_objective": 0.3618659195460541,
+   "greedy_objective": 0.15622446451224115,
+   "final_objective": 0.15442393228181417,
+   "accepted_swaps": 60,
+   "passes": 5,
+   "deterministic_rerun_identical": true,
+   "objective_monotone": true,
+   "sketch_objective": {
+    "FR": {
+     "objective": 0.1934684619058733,
+     "gu": 0.13833208297708074,
+     "down": 0.24860484083466586
+    },
+    "TR": {
+     "objective": 0.20858847860297,
+     "gu": 0.1678170852019333,
+     "down": 0.24935987200400675
+    },
+    "TC": {
+     "objective": 0.19100675096174927,
+     "gu": 0.14246018750639694,
+     "down": 0.23955331441710156
+    },
+    "SC": {
+     "objective": 0.1544239322818142,
+     "gu": 0.10552969572816684,
+     "down": 0.2033181688354615
+    },
+    "WARM": {
+     "objective": 0.3618659195460541,
+     "gu": 0.2859222266095373,
+     "down": 0.437809612482571
+    }
+   },
+   "select_s": 14.709817886352539,
+   "load_s": 2.0452656745910645,
+   "peak_gpu_gb": 15.982931968
+  }
+ }
+}

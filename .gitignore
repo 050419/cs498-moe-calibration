@@ -14,3 +14,4 @@ runs_*/
 wheelhouse/
 .ruff_cache/
 .venv-gpu/
+smoke/

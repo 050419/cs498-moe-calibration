@@ -13,7 +13,7 @@ cd "$(dirname "$0")/.."
 export OMP_NUM_THREADS=${OMP_NUM_THREADS:-4} MKL_NUM_THREADS=${MKL_NUM_THREADS:-4}
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export MOE_LOAD_LAYERS=1,8,16,23
-CACHE=${CACHE:-$HOME/moe_cache}
+CACHE=${CACHE:-$PWD/cache/c4}
 POOLDIR=${POOLDIR:-runs_typicality}
 OUT=${OUT:-runs_typicality_matched}
 FROZEN=configs/frozen_b4.json

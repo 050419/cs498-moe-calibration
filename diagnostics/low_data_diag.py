@@ -454,7 +454,7 @@ def cmd_report(a):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["invariants", "nested", "calibtune", "damp", "report"])
-    ap.add_argument("--cache-dir", default=os.path.expanduser("~/moe_cache"))
+    ap.add_argument("--cache-dir", default="cache/c4")
     ap.add_argument("--layer", type=int, default=8)
     ap.add_argument("--layers", type=int, nargs="+", default=[1, 8, 16, 23])
     ap.add_argument("--seed", type=int, default=0)

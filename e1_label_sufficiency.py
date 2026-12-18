@@ -86,7 +86,7 @@ def make_draws(pool_ids, n0s, reps, char_seed):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cache-dir", default=os.path.expanduser("~/moe_cache"))
+    ap.add_argument("--cache-dir", default="cache/c4")
     ap.add_argument("--layers", type=int, nargs="+", default=None,
                     help="default: all layers in the cache")
     ap.add_argument("--n0", type=int, nargs="+", default=[32, 64, 128])

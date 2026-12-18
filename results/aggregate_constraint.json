@@ -1,0 +1,110 @@
+{
+ "epsilon": {
+  "values": {
+   "1": 0.021305114746093746,
+   "8": 0.03392446899414061,
+   "16": 0.028923126220703137,
+   "23": 0.040309600830078125
+  },
+  "rule": "eps_L = median over 3 seeds x 1000 uniform completions of the fixed warm start (numpy default_rng([20261107, seed]), choice without replacement)",
+  "seed": 20261107,
+  "n_draws_per_seed": 1000,
+  "tokens_per_seq_layer": 2048.0
+ },
+ "decision_rule": {
+  "primary_metric": "mean held-out (confirmation split) relative expert reconstruction error over the 240 routed experts of layers 1/8/16/23; lower is better",
+  "primary_comparison": "AG vs TR; Delta_s = (E_AG,s - E_TR,s) / E_TR,s for s in 0,1,2",
+  "PASS": "mean E_AG < mean E_TR AND Delta_s < 0 for all 3 seeds AND mean Delta <= -0.005 AND mean relative expert-p95 change vs TR <= +0.005 AND every layer's mean relative change vs TR <= +0.005 AND all aggregate bounds satisfied",
+  "PARTIAL": "not PASS AND E_AG < E_FC on all 3 seeds AND mean per-layer aggregate L1 of AG < that of FC",
+  "NO-GAIN": "otherwise",
+  "RUN-BLOCKED": "fewer than 15 valid confirmation runs",
+  "effect_reference": 0.005,
+  "notes": "3 paired seeds; no significance claims; experts are not independent replicates"
+ },
+ "controller": {
+  "0": [
+   {
+    "round": 0,
+    "repaired": false,
+    "naive_feasible": true,
+    "n_swaps": 0,
+    "lp_objective": 240.0,
+    "naive_objective": 239.90259413229688,
+    "final_objective": 239.90259413229688,
+    "objective_loss_rel": 0.0,
+    "milp_status": null,
+    "milp_gap": null
+   },
+   {
+    "round": 1,
+    "repaired": true,
+    "naive_feasible": false,
+    "n_swaps": 32,
+    "lp_objective": 147.16130153181047,
+    "naive_objective": 147.32830074324312,
+    "final_objective": 146.8660795061387,
+    "objective_loss_rel": 0.00313735538095938,
+    "milp_status": 4,
+    "milp_gap": 0.0019872782533637045
+   }
+  ],
+  "1": [
+   {
+    "round": 0,
+    "repaired": false,
+    "naive_feasible": true,
+    "n_swaps": 0,
+    "lp_objective": 240.0,
+    "naive_objective": 239.84807265405678,
+    "final_objective": 239.84807265405678,
+    "objective_loss_rel": 0.0,
+    "milp_status": null,
+    "milp_gap": null
+   },
+   {
+    "round": 1,
+    "repaired": true,
+    "naive_feasible": false,
+    "n_swaps": 5,
+    "lp_objective": 146.50221169686844,
+    "naive_objective": 146.3861543380875,
+    "final_objective": 146.24702603554215,
+    "objective_loss_rel": 0.0009504198206069383,
+    "milp_status": 4,
+    "milp_gap": 0.001714714429414063
+   }
+  ],
+  "2": [
+   {
+    "round": 0,
+    "repaired": false,
+    "naive_feasible": true,
+    "n_swaps": 0,
+    "lp_objective": 240.0,
+    "naive_objective": 239.8822973050848,
+    "final_objective": 239.8822973050848,
+    "objective_loss_rel": 0.0,
+    "milp_status": null,
+    "milp_gap": null
+   },
+   {
+    "round": 1,
+    "repaired": true,
+    "naive_feasible": false,
+    "n_swaps": 28,
+    "lp_objective": 146.78182643466005,
+    "naive_objective": 146.77164549505085,
+    "final_objective": 146.50607920649358,
+    "objective_loss_rel": 0.0018093841467916338,
+    "milp_status": 4,
+    "milp_gap": 0.001869436065634018
+   }
+  ]
+ },
+ "confirmation": {
+  "n": 256,
+  "fingerprint": "da4ff9fb5b29e90a4761091f39b8e6294ff298b2b8334a01b8e2c3b7ae60a05e",
+  "document_disjoint": true
+ },
+ "evaluation": "each of 5 strategies x 3 seeds re-scored on the confirmation split with e3_allocation.quantize_and_score(eval_cache_dir=confirmation); no old scores reused"
+}

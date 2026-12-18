@@ -597,7 +597,7 @@ def main(argv=None):
                              *AM.LP_UTILITY_STRATEGIES, *AM.CONSTRAINED_LP_STRATEGIES,
                              *AM.AGGREGATE_LP_STRATEGIES])
     ap.add_argument("--B", type=int, default=128)
-    ap.add_argument("--cache-dir", default=os.path.expanduser("~/moe_cache"))
+    ap.add_argument("--cache-dir", default="cache/c4")
     ap.add_argument("--layers", type=int, nargs="+", default=None)
     ap.add_argument("--K", type=int, default=None,
                     help="statistical blocks; default/required: the E2 model's K")

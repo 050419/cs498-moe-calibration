@@ -42,7 +42,7 @@ from moe_calib.utility import SIGNALS, ORIENT, fit_predictor, select_signal
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cache-dir", default=os.path.expanduser("~/moe_cache"))
+    ap.add_argument("--cache-dir", default="cache/c4")
     ap.add_argument("--bits", type=int, default=4)
     ap.add_argument("--e1-dirs", nargs="+", default=None,
                     help="E1 run dirs (one per characterization seed); "

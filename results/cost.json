@@ -1,0 +1,90 @@
+{
+ "note": "Measured wall-clock seconds on one 20 GB A100 MIG partition (PyTorch 2.11.0, CUDA 12.8).",
+ "activation_cache_s": 385.89488554000854,
+ "routing_profile_s": 357.0,
+ "sketch_s": {
+  "1": 160.91914916038513,
+  "8": 156.6390402317047,
+  "16": 142.06799125671387,
+  "23": 157.51079058647156
+ },
+ "sketch_peak_gpu_gb": 3.314797056,
+ "sketch_peak_rss_gb": 14.704588,
+ "sketch_disk_gb": 7.989128164,
+ "full_dim_reference_disk_gb": 5.929841712,
+ "sc_selection_s": {
+  "0": 14.597745895385742,
+  "1": 14.05922245979309,
+  "2": 14.709817886352539
+ },
+ "sc_selection_load_s": {
+  "0": 2.1034996509552,
+  "1": 1.4901902675628662,
+  "2": 2.0452656745910645
+ },
+ "sc_selection_peak_gpu_gb": {
+  "0": 15.982931968,
+  "1": 15.982931968,
+  "2": 15.982931968
+ },
+ "forward_s_per_sequence": 0.1784897712951011,
+ "raw": {
+  "pool_cache_s": 385.89488554000854,
+  "routing_profile_s": 357.0,
+  "sketch_s": {
+   "1": 160.91914916038513,
+   "8": 156.6390402317047,
+   "16": 142.06799125671387,
+   "23": 157.51079058647156
+  },
+  "sketch_total_s": 617.1369712352753,
+  "sketch_peak_gpu_gb": 3.314797056,
+  "sketch_peak_rss_gb": 14.704588,
+  "sketch_disk_gb": 7.989128164,
+  "hfull_disk_gb": 5.929841712,
+  "selection_s": {
+   "0": 14.597745895385742,
+   "1": 14.05922245979309,
+   "2": 14.709817886352539
+  },
+  "selection_load_s": {
+   "0": 2.1034996509552,
+   "1": 1.4901902675628662,
+   "2": 2.0452656745910645
+  },
+  "selection_peak_gpu_gb": 15.982931968,
+  "sc_stage_a": {
+   "0": {
+    "hessian_s": 29.661445140838623,
+    "gptq_s": 210.81828951835632,
+    "quantize_wall_s": 267.13286876678467,
+    "eval_s": 22.948947429656982,
+    "conf_wall_s": 341.2579815387726,
+    "peak_gpu_gb": 8.416937984,
+    "peak_cpu_gb": 51.289092
+   },
+   "1": {
+    "hessian_s": 29.772576570510864,
+    "gptq_s": 227.45809149742126,
+    "quantize_wall_s": 287.6010208129883,
+    "eval_s": 23.58388590812683,
+    "conf_wall_s": 339.1805341243744,
+    "peak_gpu_gb": 8.416937984,
+    "peak_cpu_gb": 51.666524
+   },
+   "2": {
+    "hessian_s": 28.419208765029907,
+    "gptq_s": 221.98053169250488,
+    "quantize_wall_s": 279.2569122314453,
+    "eval_s": 20.37621235847473,
+    "conf_wall_s": 319.0913305282593,
+    "peak_gpu_gb": 8.416937984,
+    "peak_cpu_gb": 51.666524
+   }
+  },
+  "forward_s_per_seq": 0.1784897712951011,
+  "sc_extra_over_FR_s": 631.592566649119,
+  "sc_extra_full_forward_equiv_seqs": 3538.536477840475,
+  "note": "FR needs no pool profiling; TR / TC need the 2,000-sequence routing profile (357 s); SC needs the 4-layer covariance sketch pass + selection. Equivalent extra random sequences = extra seconds / measured full-model forward cost per sequence (E3 cost model)."
+ }
+}
